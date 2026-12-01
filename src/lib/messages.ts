@@ -41,13 +41,24 @@ export type ChatOptions = {
   stopSequences?: string[]
   maxTokens?: number
   tools?: Anthropic.ToolUnion[]
+  // Section 6: thinking. Current models think adaptively (Claude decides
+  // whether and how much); effort steers how readily and how deeply.
+  thinking?: boolean
+  effort?: Anthropic.OutputConfig['effort']
 }
 
 // Section 4: returns the whole response — with tools, it can hold tool_use
 // blocks, not just text.
 export const sendMessage = (
   messages: Messages,
-  { system, stopSequences, maxTokens = 1000, tools }: ChatOptions = {}
+  {
+    system,
+    stopSequences,
+    maxTokens = 1000,
+    tools,
+    thinking,
+    effort,
+  }: ChatOptions = {}
 ) =>
   // Python builds a params dict and skips `system` when it's None.
   // In TS an undefined property is simply left out of the JSON body.
@@ -58,6 +69,12 @@ export const sendMessage = (
     system,
     stop_sequences: stopSequences,
     tools,
+    // display: 'summarized' to see a summary of the thinking — on current
+    // models the default is 'omitted' (empty text, only the signature).
+    thinking: thinking
+      ? { type: 'adaptive', display: 'summarized' }
+      : undefined,
+    output_config: effort ? { effort } : undefined,
   })
 
 // Text-only shortcut used by the earlier lessons.

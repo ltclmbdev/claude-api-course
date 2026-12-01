@@ -15,6 +15,7 @@ One branch per course section. Each branch starts from the previous one, and eve
 | 3   | [Prompt engineering techniques](./lessons/03-prompt-engineering) | `03-prompt-engineering-techniques` |
 | 4   | [Tool use with Claude](./lessons/04-tool-use)                    | `04-tool-use-with-claude`          |
 | 5   | [RAG and Agentic Search](./lessons/05-rag)                       | `05-rag-and-agentic-search`        |
+| 6   | [Features of Claude](./lessons/06-features)                      | `06-features-of-claude`            |
 
 ## Setup
 
