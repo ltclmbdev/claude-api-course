@@ -14,6 +14,7 @@ One branch per course section. Each branch starts from the previous one, and eve
 | 2   | [Prompt evaluation](./lessons/02-prompt-evaluation)              | `02-prompt-evaluation`             |
 | 3   | [Prompt engineering techniques](./lessons/03-prompt-engineering) | `03-prompt-engineering-techniques` |
 | 4   | [Tool use with Claude](./lessons/04-tool-use)                    | `04-tool-use-with-claude`          |
+| 5   | [RAG and Agentic Search](./lessons/05-rag)                       | `05-rag-and-agentic-search`        |
 
 ## Setup
 
@@ -51,6 +52,7 @@ src/lib/
   eval/                     # eval pipeline from section 2
   prompt-evaluator/         # generateDataset / runEvaluation + HTML report for section 3
   tools/                    # tool functions for section 4
+  rag/                      # RAG building blocks for section 5
 docs/
   python-to-ts.md           # how course Python maps to the TS SDK
 ```
