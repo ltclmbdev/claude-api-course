@@ -2,7 +2,7 @@
  * Lesson 3 — PDF support
  * https://academy.claude.com/courses/building-with-the-claude-api/pdf-support
  *
- * Code: src/lib/pdf.ts
+ * Code: src/lib/documents.ts
  * Document: lessons/06-features/data/earth.pdf — the course's earth.pdf
  * (from earth.zip in the lesson's downloads): four pages from the
  * Wikipedia article Earth, by Wikipedia contributors, CC BY-SA 4.0 —
@@ -16,13 +16,13 @@
  */
 import { join } from 'node:path'
 
+import { pdfBlock } from '@/lib/documents.ts'
 import {
   type Messages,
   addUserMessage,
   getText,
   sendMessage,
 } from '@/lib/messages.ts'
-import { pdfBlock } from '@/lib/pdf.ts'
 
 const messages: Messages = []
 addUserMessage(messages, [
