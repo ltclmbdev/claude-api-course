@@ -57,7 +57,18 @@ export type ChatOptions = {
   // whether and how much); effort steers how readily and how deeply.
   thinking?: boolean
   effort?: Anthropic.OutputConfig['effort']
+  // Section 6: cache breakpoints on the last tool and on the system prompt.
+  cache?: boolean
 }
+
+// A copy of the tools with a breakpoint on the last one: the whole tools
+// list is cached. Copies, so the caller's schemas stay untouched.
+const withCachedLastTool = (tools: Anthropic.ToolUnion[]) =>
+  tools.map((tool, i) =>
+    i === tools.length - 1
+      ? { ...tool, cache_control: { type: 'ephemeral' as const } }
+      : tool
+  )
 
 // Section 4: returns the whole response — with tools, it can hold tool_use
 // blocks, not just text.
@@ -70,6 +81,7 @@ export const sendMessage = (
     tools,
     thinking,
     effort,
+    cache,
   }: ChatOptions = {}
 ) =>
   // Python builds a params dict and skips `system` when it's None.
@@ -78,9 +90,13 @@ export const sendMessage = (
     model,
     max_tokens: maxTokens,
     messages,
-    system,
+    // A string has no room for cache_control: wrap it in a text block.
+    system:
+      cache && typeof system === 'string'
+        ? [textBlock(system, { cache: true })]
+        : system,
     stop_sequences: stopSequences,
-    tools,
+    tools: cache && tools ? withCachedLastTool(tools) : tools,
     // display: 'summarized' to see a summary of the thinking — on current
     // models the default is 'omitted' (empty text, only the signature).
     thinking: thinking

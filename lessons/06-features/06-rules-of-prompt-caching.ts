@@ -5,10 +5,8 @@
  * Code: textBlock() and system as blocks in src/lib/messages.ts
  * Document: report.md from section 5, a prompt long enough to cache.
  *
- * Each request prints its usage, split three ways:
- *   write    — cache_creation_input_tokens: processed and stored in the cache
- *   read     — cache_read_input_tokens: taken from the cache
- *   uncached — input_tokens: after the last breakpoint, processed as usual
+ * Each request prints its usage, split three ways (cacheUsage in
+ * src/lib/print.ts): write, read and uncached tokens.
  *
  * Steps:
  *   1. Short prompt with a breakpoint: below the minimum, nothing cached.
@@ -40,7 +38,7 @@ import {
   sendMessage,
   textBlock,
 } from '@/lib/messages.ts'
-import { heading } from '@/lib/print.ts'
+import { cacheUsage, heading } from '@/lib/print.ts'
 
 const report = await readFile(
   join(import.meta.dirname, '../05-rag/data/report.md'),
@@ -50,12 +48,8 @@ const report = await readFile(
 // Answers don't matter here, only usage, so keep them short.
 const send = async (step: string, messages: Messages) => {
   const message = await sendMessage(messages, { maxTokens: 300 })
-  const { cache_creation_input_tokens, cache_read_input_tokens, input_tokens } =
-    message.usage
   heading(step)
-  console.log(
-    `write ${cache_creation_input_tokens ?? 0} · read ${cache_read_input_tokens ?? 0} · uncached ${input_tokens}`
-  )
+  console.log(cacheUsage(message.usage))
   return message
 }
 
