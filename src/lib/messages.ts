@@ -36,8 +36,20 @@ export const getText = (message: Anthropic.Message) =>
     .map((block) => block.text)
     .join('')
 
+// Section 6: the longhand form of a text block. Unlike a plain string it
+// has room for cache_control: cache: true puts a cache breakpoint on it.
+export const textBlock = (
+  text: string,
+  { cache = false } = {}
+): Anthropic.TextBlockParam => ({
+  type: 'text',
+  text,
+  cache_control: cache ? { type: 'ephemeral' } : undefined,
+})
+
 export type ChatOptions = {
-  system?: string
+  // Section 6: blocks too, so the system prompt can carry a breakpoint.
+  system?: string | Anthropic.TextBlockParam[]
   stopSequences?: string[]
   maxTokens?: number
   tools?: Anthropic.ToolUnion[]
