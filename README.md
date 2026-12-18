@@ -52,6 +52,7 @@ src/lib/
   print.ts                  # heading() for lesson output
   images.ts                 # imageBlock(): image file → content block
   documents.ts              # pdfBlock() / textDocumentBlock(): document blocks, citations
+  files.ts                  # Files API: upload() / downloadFile()
   eval/                     # eval pipeline from section 2
   prompt-evaluator/         # generateDataset / runEvaluation + HTML report for section 3
   tools/                    # tool functions for section 4

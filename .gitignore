@@ -15,3 +15,6 @@ lessons/02-prompt-evaluation/data/results-*.json
 lessons/03-prompt-engineering/data/results-*.json
 lessons/03-prompt-engineering/data/report-*.html
 lessons/04-tool-use/workspace/
+
+# files Claude made in the code execution container
+lessons/06-features/output/

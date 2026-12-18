@@ -59,6 +59,8 @@ export type ChatOptions = {
   effort?: Anthropic.OutputConfig['effort']
   // Section 6: cache breakpoints on the last tool and on the system prompt.
   cache?: boolean
+  // Section 6: id of a code execution container to keep working in.
+  container?: string
 }
 
 // A copy of the tools with a breakpoint on the last one: the whole tools
@@ -82,6 +84,7 @@ export const sendMessage = (
     thinking,
     effort,
     cache,
+    container,
   }: ChatOptions = {}
 ) =>
   // Python builds a params dict and skips `system` when it's None.
@@ -103,6 +106,7 @@ export const sendMessage = (
       ? { type: 'adaptive', display: 'summarized' }
       : undefined,
     output_config: effort ? { effort } : undefined,
+    container,
   })
 
 // Text-only shortcut used by the earlier lessons.
